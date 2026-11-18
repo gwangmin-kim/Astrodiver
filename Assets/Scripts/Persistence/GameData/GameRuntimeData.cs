@@ -19,8 +19,6 @@ namespace Astrodiver.Persistence.GameData
             Inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
             Facilities = facilities ?? throw new ArgumentNullException(nameof(facilities));
             MiningTileDropMultipliers = new MiningTileDropMultiplierRuntimeData();
-            StageRespawnProbabilityBonuses =
-                new StageRespawnProbabilityBonusRuntimeData();
         }
 
         public PlayerStatsRuntimeData PlayerStats { get; }
@@ -28,7 +26,5 @@ namespace Astrodiver.Persistence.GameData
         public InventoryRuntimeData Inventory { get; }
         public FacilityRuntimeData Facilities { get; }
         public MiningTileDropMultiplierRuntimeData MiningTileDropMultipliers { get; }
-        public StageRespawnProbabilityBonusRuntimeData
-            StageRespawnProbabilityBonuses { get; }
     }
 }

@@ -2,7 +2,6 @@ using Astrodiver.Creatures;
 using Astrodiver.Definitions;
 using Astrodiver.Persistence;
 using Astrodiver.Player.Inventory;
-using Astrodiver.Stages;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -554,8 +553,6 @@ namespace Astrodiver.Equipment.NetGun
             }
 
             target.OnCaptureReleased(CaptureReleaseReason.Collected);
-            target.GetComponent<StageSpawnedObject>()
-                ?.NotifyRemovedFromStage();
 
             CaptureAnimationController animationController =
                 target.GetComponent<CaptureAnimationController>()

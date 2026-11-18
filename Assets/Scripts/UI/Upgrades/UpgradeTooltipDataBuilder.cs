@@ -3,7 +3,6 @@ using Astrodiver.Persistence.GameData;
 using Astrodiver.Stages.Map;
 using Astrodiver.Upgrades;
 using Astrodiver.Upgrades.Effects.MiningTileUpgrades;
-using Astrodiver.Upgrades.Effects.StageUpgrades;
 using System.Collections.Generic;
 using System.Globalization;
 
@@ -37,7 +36,6 @@ namespace Astrodiver.UI.Upgrades
                 definition.MaxLevel);
             bool isMaxLevel = clampedLevel >= definition.MaxLevel;
             bool hasMiningDropPreview = false;
-            bool hasStageRespawnProbabilityBonusPreview = false;
 
             IReadOnlyList<UpgradeEffect> effects = definition.Effects;
             for (int i = 0; i < effects.Count; i++)
@@ -57,16 +55,6 @@ namespace Astrodiver.UI.Upgrades
                         hasMiningDropPreview = true;
                     }
                     continue;
-                }
-
-                if (effect is StageRespawnProbabilityBonusUpgradeEffect)
-                {
-                    if (hasStageRespawnProbabilityBonusPreview)
-                    {
-                        continue;
-                    }
-
-                    hasStageRespawnProbabilityBonusPreview = true;
                 }
 
                 _effectLines.Add(FormatPreview(preview, isMaxLevel));

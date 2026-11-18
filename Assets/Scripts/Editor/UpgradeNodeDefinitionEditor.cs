@@ -1,7 +1,6 @@
 using Astrodiver.Upgrades;
 using Astrodiver.Upgrades.Effects.MiningTileUpgrades;
 using Astrodiver.Upgrades.Effects.NumericUpgrades;
-using Astrodiver.Upgrades.Effects.StageUpgrades;
 using Astrodiver.Upgrades.Effects.UnlockUpgrades;
 using UnityEditor;
 using UnityEngine;
@@ -57,14 +56,6 @@ namespace Astrodiver.Editor
                 _effects.arraySize++;
                 _effects.GetArrayElementAtIndex(index).managedReferenceValue =
                     new MiningTileDropBonusUpgradeEffect();
-            }
-
-            if (GUILayout.Button("Add Stage Respawn Probability Bonus Effect"))
-            {
-                int index = _effects.arraySize;
-                _effects.arraySize++;
-                _effects.GetArrayElementAtIndex(index).managedReferenceValue =
-                    new StageRespawnProbabilityBonusUpgradeEffect();
             }
 
             serializedObject.ApplyModifiedProperties();

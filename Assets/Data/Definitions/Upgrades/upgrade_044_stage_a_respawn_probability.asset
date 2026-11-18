@@ -27,13 +27,7 @@ MonoBehaviour:
   _costIncreases:
   - _resource: {fileID: 11400000, guid: 6cae5ba7d51ba5d4b838ba85ce2ded9e, type: 2}
     _amount: 20
-  _effects:
-  - rid: 8656187289957819540
+  _effects: []
   references:
     version: 2
-    RefIds:
-    - rid: 8656187289957819540
-      type: {class: StageRespawnProbabilityBonusUpgradeEffect, ns: , asm: Assembly-CSharp}
-      data:
-        _stage: {fileID: 11400000, guid: aec72bcc1ecae462b83f726539e778d4, type: 2}
-        _bonus: 0.1
+    RefIds: []

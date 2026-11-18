@@ -366,7 +366,7 @@ namespace Astrodiver.Editor
             }
             else if (type == typeof(StageDefinition))
             {
-                GUILayout.Label("Respawn", GUILayout.Width(70f));
+                GUILayout.Label("Gravity", GUILayout.Width(70f));
             }
         }
 
@@ -391,7 +391,7 @@ namespace Astrodiver.Editor
             }
             else if (entry is StageDefinition)
             {
-                DrawProperty(serialized, "_respawnIntervalSeconds", 70f);
+                DrawProperty(serialized, "_gravityScale", 70f);
             }
         }
 
