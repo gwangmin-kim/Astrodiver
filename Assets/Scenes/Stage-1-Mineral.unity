@@ -954,42 +954,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c1768f940b769489edaa511b3d51e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageGenerator
+  _stageSettings: {fileID: 1865215448}
   _worldBounds: {fileID: 2097397227}
-  _terrainTile: {fileID: 11400000, guid: c2a0b5412feec0d43965a16d24e04162, type: 2}
-  _horizontalScale: 20
-  _verticalScale: 12
-  _density: 0.35
-  _broadLayer:
-    _enabled: 1
-    _horizontalScale: 48
-    _verticalScale: 48
-    _amplitude: 0.25
-  _detailLayer:
-    _enabled: 1
-    _horizontalScale: 4
-    _verticalScale: 3
-    _amplitude: 0.15
+  _returnArea: {fileID: 475039348711322186}
   _useFixedSeed: 0
   _fixedSeed: 12345
-  _returnArea: {fileID: 475039348711322186}
-  _airTransitionCells: 3
-  _guaranteeFloor: 1
-  _floorWidthCells: 8
-  _floorThicknessCells: 2
-  _floorTransitionCells: 3
-  _oreRules:
-  - _enabled: 1
-    _ore: {fileID: 11400000, guid: b7053514cdb4748258158ab1adfca1e9, type: 2}
-    _horizontalScale: 7
-    _verticalScale: 5
-    _threshold: 0.58
-    _fullAt: 0.78
-  - _enabled: 1
-    _ore: {fileID: 11400000, guid: 0cfe4cca921b3426c95cdd00669513f8, type: 2}
-    _horizontalScale: 3.5
-    _verticalScale: 3.5
-    _threshold: 0.68
-    _fullAt: 0.82
 --- !u!114 &1530818370
 MonoBehaviour:
   m_ObjectHideFlags: 0

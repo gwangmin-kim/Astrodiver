@@ -366,6 +366,7 @@ namespace Astrodiver.Editor
             }
             else if (type == typeof(StageDefinition))
             {
+                GUILayout.Label("Profile", GUILayout.Width(130f));
                 GUILayout.Label("Gravity", GUILayout.Width(70f));
             }
         }
@@ -391,6 +392,7 @@ namespace Astrodiver.Editor
             }
             else if (entry is StageDefinition)
             {
+                DrawProperty(serialized, "_generationProfile", 130f);
                 DrawProperty(serialized, "_gravityScale", 70f);
             }
         }

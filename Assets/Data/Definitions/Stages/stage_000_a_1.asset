@@ -15,5 +15,6 @@ MonoBehaviour:
   _id: stage.a_1
   _key: a_1
   _sortOrder: 0
+  _generationProfile: {fileID: 11400000, guid: ad7409223accd44a0a1282b0bf5208c2, type: 2}
   _spaceBackgroundProfile: {fileID: 0}
   _gravityScale: 1

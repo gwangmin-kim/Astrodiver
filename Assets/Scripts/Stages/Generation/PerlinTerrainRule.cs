@@ -13,13 +13,12 @@ namespace Astrodiver.Stages.Generation
         private readonly Vector2 _broadOffset;
         private readonly Vector2 _detailOffset;
 
-        public PerlinTerrainRule(float horizontalScale, float verticalScale,
-            StageGenerator.NoiseLayer broadLayer, StageGenerator.NoiseLayer detailLayer, int seed)
+        public PerlinTerrainRule(TerrainGenerationSettings settings, int seed)
         {
-            _horizontalScale = horizontalScale;
-            _verticalScale = verticalScale;
-            _broadLayer = new NoiseLayerParameters(broadLayer);
-            _detailLayer = new NoiseLayerParameters(detailLayer);
+            _horizontalScale = settings.HorizontalScale;
+            _verticalScale = settings.VerticalScale;
+            _broadLayer = new NoiseLayerParameters(settings.BroadLayer);
+            _detailLayer = new NoiseLayerParameters(settings.DetailLayer);
             System.Random random = new(seed);
             _offsetX = random.Next(-100000, 100001);
             _offsetY = random.Next(-100000, 100001);
@@ -60,7 +59,7 @@ namespace Astrodiver.Stages.Generation
 
         private readonly struct NoiseLayerParameters
         {
-            public NoiseLayerParameters(StageGenerator.NoiseLayer layer)
+            public NoiseLayerParameters(NoiseLayer layer)
             {
                 IsActive = layer.IsActive;
                 HorizontalScale = layer.HorizontalScale;
