@@ -16,8 +16,7 @@ MonoBehaviour:
   _key: floatage_drop_2
   _sortOrder: 42
   _displayName: "\uAD11\uBB3C \uB4DC\uB86D\uB7C9 \uC99D\uAC00 II"
-  _description: "\uB3CC, \uCCA0, \uD751\uC694\uC11D, \uC218\uC815\uC758 \uB4DC\uB86D\uB7C9\uC774
-    \uC99D\uAC00\uD569\uB2C8\uB2E4."
+  _description: "\uB3CC\uC758 \uB4DC\uB86D\uB7C9\uC774 \uC99D\uAC00\uD569\uB2C8\uB2E4."
   _icon: {fileID: 21300000, guid: 942cad9f3014c544682dbacfcefeea90, type: 3}
   _parent: {fileID: 11400000, guid: 8b045faeacc77eb41a716bcec7bddd41, type: 2}
   _maxLevel: 10
@@ -29,9 +28,6 @@ MonoBehaviour:
     _amount: 10
   _effects:
   - rid: 4849066692468015192
-  - rid: 4849066692468015193
-  - rid: 4849066692468015194
-  - rid: 4849066692468015195
   references:
     version: 2
     RefIds:
@@ -39,19 +35,4 @@ MonoBehaviour:
       type: {class: MiningTileDropBonusUpgradeEffect, ns: , asm: Assembly-CSharp}
       data:
         _miningTile: {fileID: 11400000, guid: c2a0b5412feec0d43965a16d24e04162, type: 2}
-        _bonus: 0.5
-    - rid: 4849066692468015193
-      type: {class: MiningTileDropBonusUpgradeEffect, ns: , asm: Assembly-CSharp}
-      data:
-        _miningTile: {fileID: 11400000, guid: e8f7efbf4f3ea3a45b031d464ec9c5db, type: 2}
-        _bonus: 0.5
-    - rid: 4849066692468015194
-      type: {class: MiningTileDropBonusUpgradeEffect, ns: , asm: Assembly-CSharp}
-      data:
-        _miningTile: {fileID: 11400000, guid: be37e99f82204e9499f21d7b4a2c8f5e, type: 2}
-        _bonus: 0.5
-    - rid: 4849066692468015195
-      type: {class: MiningTileDropBonusUpgradeEffect, ns: , asm: Assembly-CSharp}
-      data:
-        _miningTile: {fileID: 11400000, guid: 874b9b18bb45e5c40acfe8b0c5fe5d4c, type: 2}
         _bonus: 0.5
