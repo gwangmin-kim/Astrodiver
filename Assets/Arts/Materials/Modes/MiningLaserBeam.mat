@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: PlasmaLaser
-  m_Shader: {fileID: 4800000, guid: 5e0ce02c7ed25614fbf600e591200117, type: 3}
+  m_Name: MiningLaserBeam
+  m_Shader: {fileID: 4800000, guid: d9cbc4a01053f49d49e036050217e76d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -22,25 +22,26 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - _AlphaTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 0}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+    m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _EnableExternalAlpha: 0
+    - _CoreRatio: 0.35
+    - _EdgeSoftness: 0.08
+    - _FlickerAmount: 0.1
+    - _FlickerSpeed: 20
+    - _FlowScale: 2.5
+    - _FlowSpeed: 6
+    - _FlowStrength: 0.3
+    - _GlowAlpha: 0.45
+    - _GlowExtent: 1.2
     - _GlowIntensity: 2
-    - _ZWrite: 0
+    - _ImpactBulge: 0.6
+    - _ImpactRadius: 0.3
+    - _MiddleRatio: 0.7
+    - _PixelsPerUnit: 32
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _InnerColor: {r: 1, g: 1, b: 1, a: 1}
-    - _MiddleColor: {r: 0.69411767, g: 1, b: 1, a: 1}
+    - _MiddleColor: {r: 0.6, g: 1, b: 1, a: 1}
     - _OutlineColor: {r: 0, g: 1, b: 1, a: 1}
-    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

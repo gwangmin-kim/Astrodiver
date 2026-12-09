@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Astrodiver.Modes.Mining
 {
     /// <summary>
-    /// 플라즈마 건 레이저의 색상을 결정
+    /// 채굴 레이저와 관련 파티클의 색상을 결정
     /// 내부 색상은 흰색 고정, 외부 색상을 결정하면 자연스럽게 중간 색상을 결정함
     /// </summary>
     public sealed class MiningLaserPalette : MonoBehaviour
@@ -20,9 +20,9 @@ namespace Astrodiver.Modes.Mining
         public Color ToHdr(Color color) => new(
             color.r * GlowIntensity, color.g * GlowIntensity, color.b * GlowIntensity, color.a);
 
-        public void ApplyTo(MiningLaserVisual visual)
+        public void ApplyTo(MiningLaserBeam beam)
         {
-            if (visual != null) visual.ApplyPalette(this);
+            if (beam != null) beam.ApplyPalette(this);
         }
 
         public void ApplyTo(ParticleSystem particles)

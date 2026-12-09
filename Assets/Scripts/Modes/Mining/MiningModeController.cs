@@ -13,7 +13,7 @@ namespace Astrodiver.Modes.Mining
         [Header("Detect Settings")]
         [Tooltip("플라즈마 광선 시작점")]
         [SerializeField] private Transform _shootOrigin;
-        [SerializeField] private MiningLaserVisual _laserVisual;
+        [SerializeField] private MiningLaserBeam _laserBeam;
         [SerializeField] private MiningChargeParticles _chargeParticles;
         [SerializeField] private MiningLaserPalette _visualPalette;
         [SerializeField] private MiningParticleEffects _particleEffects;
@@ -27,7 +27,7 @@ namespace Astrodiver.Modes.Mining
         private readonly MiningTargeting _targeting = new();
         private IAimSource _aimSource;
         private readonly List<MiningHit> _currentTargetList = new();
-        private readonly List<MiningLaserVisual> _chainLaserVisuals = new();
+        private readonly List<Vector2> _beamPoints = new();
 
         private float _attackTickTimer;
         private float _chargeTimer;
@@ -76,9 +76,7 @@ namespace Astrodiver.Modes.Mining
             _data = GameDataManager.Instance.GetMiningMode();
             _remainingAmmo = TotalAmmo;
 
-            CreateChainLaserVisuals();
-
-            if (_visualPalette != null) _visualPalette.ApplyTo(_laserVisual);
+            if (_visualPalette != null) _visualPalette.ApplyTo(_laserBeam);
             if (_chargeParticles != null) _chargeParticles.ApplyPalette(_visualPalette);
             if (_particleEffects != null) _particleEffects.Initialize(_visualPalette, _data.chainCount + 1);
 
@@ -230,55 +228,29 @@ namespace Astrodiver.Modes.Mining
                 return;
             }
 
-            if (_laserVisual == null || _shootOrigin == null) return;
+            if (_laserBeam == null || _shootOrigin == null) return;
 
-            // 판정은 몸 중심 기준이지만, 광선은 항상 총구에서 대상 타일 중심으로 그린다.
-            Vector2 firstEnd = _currentTargetList.Count > 0
-                ? (Vector2)_currentTargetList[0].CellCenter
-                : AimOrigin + AimDirection * _data.AttackRange;
-            _laserVisual.Show(_shootOrigin.position, firstEnd);
-
-            int chainSegmentCount = Mathf.Min(
-                _chainLaserVisuals.Count,
-                Mathf.Max(0, _currentTargetList.Count - 1));
-            for (int i = 0; i < chainSegmentCount; i++)
+            // 판정은 몸 중심 기준이지만, 빔은 항상 손끝에서 시작해 타점과 연쇄 대상을 차례로 잇는다.
+            _beamPoints.Clear();
+            _beamPoints.Add(_shootOrigin.position);
+            if (_currentTargetList.Count == 0)
             {
-                _chainLaserVisuals[i].Show(
-                    _currentTargetList[i].CellCenter, _currentTargetList[i + 1].CellCenter);
+                _beamPoints.Add(AimOrigin + AimDirection * _data.AttackRange);
+            }
+            else
+            {
+                for (int i = 0; i < _currentTargetList.Count; i++)
+                {
+                    _beamPoints.Add(_currentTargetList[i].CellCenter);
+                }
             }
 
-            for (int i = chainSegmentCount; i < _chainLaserVisuals.Count; i++)
-            {
-                _chainLaserVisuals[i].Hide();
-            }
-        }
-
-        private void CreateChainLaserVisuals()
-        {
-            if (_laserVisual == null)
-            {
-                Debug.LogWarning("Mining mode needs its preconfigured direct-fire laser visual.", this);
-                return;
-            }
-
-            int chainCount = Mathf.Max(0, _data.chainCount);
-            for (int i = 0; i < chainCount; i++)
-            {
-                MiningLaserVisual chainLaser = Instantiate(_laserVisual, transform);
-                chainLaser.name = $"Chain Laser {i + 1}";
-                if (_visualPalette != null) _visualPalette.ApplyTo(chainLaser);
-                chainLaser.Hide();
-                _chainLaserVisuals.Add(chainLaser);
-            }
+            _laserBeam.Show(_beamPoints);
         }
 
         private void HideAttackEffects()
         {
-            if (_laserVisual != null) _laserVisual.Hide();
-            for (int i = 0; i < _chainLaserVisuals.Count; i++)
-            {
-                _chainLaserVisuals[i].Hide();
-            }
+            if (_laserBeam != null) _laserBeam.Hide();
         }
 
         private void OnDisable()
