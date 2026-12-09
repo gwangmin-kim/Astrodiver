@@ -13,6 +13,7 @@ namespace Astrodiver.Persistence
         [SerializeField] private ModeRuntimeData _modes = new();
         [SerializeField] private InventoryRuntimeData _inventory = new();
         [SerializeField] private FacilityRuntimeData _facilities = new();
+        [SerializeField] private UnlockRuntimeData _unlocks = new();
 
         public GameSaveData CreateSaveData()
         {
@@ -31,7 +32,8 @@ namespace Astrodiver.Persistence
                 CreatePlayerStats(),
                 CreateModes(),
                 CreateInventory(),
-                CreateFacilities());
+                CreateFacilities(),
+                CreateUnlocks());
         }
 
         public PlayerStatsRuntimeData CreatePlayerStats()
@@ -58,6 +60,12 @@ namespace Astrodiver.Persistence
             return Clone(_facilities) ?? new FacilityRuntimeData();
         }
 
+        public UnlockRuntimeData CreateUnlocks()
+        {
+            _unlocks ??= new UnlockRuntimeData();
+            return Clone(_unlocks) ?? new UnlockRuntimeData();
+        }
+
         private void OnValidate()
         {
             _data ??= new GameSaveData();
@@ -65,6 +73,7 @@ namespace Astrodiver.Persistence
             _modes ??= new ModeRuntimeData();
             _inventory ??= new InventoryRuntimeData();
             _facilities ??= new FacilityRuntimeData();
+            _unlocks ??= new UnlockRuntimeData();
             _data.RepairAfterLoad();
         }
 

@@ -1,5 +1,6 @@
 using Astrodiver.Upgrades;
 using Astrodiver.Upgrades.Effects.NumericUpgrades;
+using Astrodiver.Upgrades.Effects.UnlockUpgrades;
 using UnityEditor;
 using UnityEngine;
 
@@ -30,6 +31,14 @@ namespace Astrodiver.Editor
                 _effects.arraySize++;
                 _effects.GetArrayElementAtIndex(index).managedReferenceValue =
                     new NumericUpgradeEffect();
+            }
+
+            if (GUILayout.Button("Add Unlock Effect"))
+            {
+                int index = _effects.arraySize;
+                _effects.arraySize++;
+                _effects.GetArrayElementAtIndex(index).managedReferenceValue =
+                    new UnlockUpgradeEffect();
             }
 
             serializedObject.ApplyModifiedProperties();

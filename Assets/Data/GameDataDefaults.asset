@@ -91,3 +91,5 @@ MonoBehaviour:
     _worktableTransferSpeedMultiplier: 1
     _worktableProcessSpeedMultiplier: 1
     _worktableYieldMultiplier: 1
+  _unlocks:
+    _unlocked: 

@@ -12,12 +12,14 @@ namespace Astrodiver.Persistence.GameData
             PlayerStatsRuntimeData playerStats,
             ModeRuntimeData modes,
             InventoryRuntimeData inventory,
-            FacilityRuntimeData facilities)
+            FacilityRuntimeData facilities,
+            UnlockRuntimeData unlocks)
         {
             PlayerStats = playerStats ?? throw new ArgumentNullException(nameof(playerStats));
             Modes = modes ?? throw new ArgumentNullException(nameof(modes));
             Inventory = inventory ?? throw new ArgumentNullException(nameof(inventory));
             Facilities = facilities ?? throw new ArgumentNullException(nameof(facilities));
+            Unlocks = unlocks ?? throw new ArgumentNullException(nameof(unlocks));
             MiningTileDropMultipliers = new MiningTileDropMultiplierRuntimeData();
         }
 
@@ -25,6 +27,7 @@ namespace Astrodiver.Persistence.GameData
         public ModeRuntimeData Modes { get; }
         public InventoryRuntimeData Inventory { get; }
         public FacilityRuntimeData Facilities { get; }
+        public UnlockRuntimeData Unlocks { get; }
         public MiningTileDropMultiplierRuntimeData MiningTileDropMultipliers { get; }
     }
 }

@@ -1,4 +1,5 @@
 using Astrodiver.Persistence;
+using Astrodiver.Unlocks;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -47,6 +48,20 @@ namespace Astrodiver.Modes.Mining
         public int TotalAmmo => Mathf.Max(0, _data.ammoCapacity);
         public bool HasAmmo => _remainingAmmo > 0;
         public event Action<int, int> AmmoChanged;
+
+        /// <summary>
+        /// 레이저 해금 여부. 해금 전에는 드릴 모드로, 빔 없이 타점 이펙트만 보여준다.
+        /// 판정·피해·연쇄는 모드와 무관하게 동일하게 동작하며, 이 값은 표현에만 쓴다.
+        /// </summary>
+        public bool IsLaserMode
+        {
+            get
+            {
+                GameDataManager manager = GameDataManager.Instance;
+                return manager?.RuntimeData != null &&
+                       manager.RuntimeData.Unlocks.IsUnlocked(UnlockId.MiningLaser);
+            }
+        }
 
         /// <summary>
         /// 탐색 기준(몸 중심 + 손 방향)을 지정한다. 지정되지 않으면 총구 기준으로 동작한다.
@@ -112,7 +127,7 @@ namespace Astrodiver.Modes.Mining
                         DrawAttackEffect();
                         if (_particleEffects != null)
                         {
-                            _particleEffects.SetMuzzleFiring(true, _shootOrigin);
+                            _particleEffects.SetMuzzleFiring(IsLaserMode, _shootOrigin);
                             _particleEffects.SetImpactTargets(_currentTargetList);
                         }
 
@@ -209,6 +224,12 @@ namespace Astrodiver.Modes.Mining
         }
         private void DrawAttackEffect()
         {
+            if (!IsLaserMode)
+            {
+                HideAttackEffects();
+                return;
+            }
+
             if (_laserVisual == null || _shootOrigin == null) return;
 
             // 판정은 몸 중심 기준이지만, 광선은 항상 총구에서 대상 타일 중심으로 그린다.
