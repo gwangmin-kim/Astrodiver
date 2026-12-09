@@ -1,7 +1,6 @@
 using Astrodiver.Stages.Map;
 using Astrodiver.Tutorials;
 using Astrodiver.Upgrades;
-using Astrodiver.Upgrades.Effects.MiningTileUpgrades;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -99,7 +98,6 @@ namespace Astrodiver.Definitions
         {
             HashSet<UpgradeNodeDefinition> nodes = new(_upgrades);
             HashSet<ResourceDefinition> resources = new(_resources);
-            HashSet<MiningTileDefinition> miningTiles = new(_miningTiles);
             for (int i = 0; i < _upgrades.Length; i++)
             {
                 UpgradeNodeDefinition node = _upgrades[i];
@@ -115,7 +113,6 @@ namespace Astrodiver.Definitions
 
                 ValidateCostResources(node.BaseCosts, node, resources, errors);
                 ValidateCostResources(node.CostIncreases, node, resources, errors);
-                ValidateMiningTileEffects(node, miningTiles, errors);
 
                 if (node.Parent != null && !nodes.Contains(node.Parent))
                 {
@@ -135,35 +132,6 @@ namespace Astrodiver.Definitions
                     }
 
                     current = current.Parent;
-                }
-            }
-        }
-
-        private static void ValidateMiningTileEffects(
-            UpgradeNodeDefinition node,
-            ISet<MiningTileDefinition> catalogMiningTiles,
-            ICollection<string> errors)
-        {
-            for (int i = 0; i < node.Effects.Count; i++)
-            {
-                if (node.Effects[i] is not MiningTileDropMultiplierUpgradeEffect &&
-                    node.Effects[i] is not MiningTileDropBonusUpgradeEffect)
-                {
-                    continue;
-                }
-
-                MiningTileDefinition miningTile = node.Effects[i] switch
-                {
-                    MiningTileDropMultiplierUpgradeEffect multiplier => multiplier.MiningTile,
-                    MiningTileDropBonusUpgradeEffect bonus => bonus.MiningTile,
-                    _ => null
-                };
-
-                if (miningTile != null && !catalogMiningTiles.Contains(miningTile))
-                {
-                    errors.Add(
-                        $"Upgrade node '{node.Id}' references miningTile " +
-                        $"'{miningTile.name}', but it is not in this catalog.");
                 }
             }
         }

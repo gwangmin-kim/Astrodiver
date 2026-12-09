@@ -48,7 +48,7 @@ MonoBehaviour:
       collectRadius: 0.5
   _equipment:
     netGun:
-      isUnlocked: 0
+      isUnlocked: 1
       ammoCapacity: 5
       netData:
         captureCount: 1
@@ -85,8 +85,8 @@ MonoBehaviour:
     _creatureMaxStackCount: 4
     _timeoutInventoryLossRatio: 0.9
   _facilities:
-    _resourceChestUnlocked: 0
-    _worktableUnlocked: 0
+    _resourceChestUnlocked: 1
+    _worktableUnlocked: 1
     _worktableSlotCapacity: 1
     _worktableTransferSpeedMultiplier: 1
     _worktableProcessSpeedMultiplier: 1
