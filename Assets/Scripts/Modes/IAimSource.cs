@@ -8,7 +8,7 @@ namespace Astrodiver.Modes
     /// </summary>
     public interface IAimSource
     {
-        /// <summary>조준 기준점(손 궤도 중심). 몸 중심을 부드럽게 따라가며, 손이 이 점을 중심으로 궤도를 그린다.</summary>
+        /// <summary>조준 기준점(손 궤도 중심 = 몸 중심). 손이 이 점을 중심으로 궤도를 그린다.</summary>
         Vector2 AimOrigin { get; }
 
         /// <summary>현재 손이 뻗어 있는 방향(정규화).</summary>

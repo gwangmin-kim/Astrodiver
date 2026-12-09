@@ -34,7 +34,7 @@ namespace Astrodiver.Player.Actions
             if (_miningMode == null) _miningMode = GetComponentInChildren<MiningModeController>();
             if (_aimController == null) _aimController = GetComponent<PlayerAimController>();
 
-            // 채굴 판정은 손 끝이 아닌 손 궤도 중심(몸을 부드럽게 따라감) 기준으로 수행한다.
+            // 채굴 판정은 손 끝이 아닌 손 궤도 중심(몸 중심) 기준으로 수행한다.
             _miningMode.SetAimSource(_aimController);
         }
 

@@ -467,7 +467,6 @@ MonoBehaviour:
   _handOffset: {x: 0, y: 0.5}
   _handRange: 0.4
   _handDampingTime: 0.2
-  _handFollowDampingTime: 0.1
 --- !u!114 &2207706936952557159
 MonoBehaviour:
   m_ObjectHideFlags: 0
