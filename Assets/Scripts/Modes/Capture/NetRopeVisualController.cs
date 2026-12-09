@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Astrodiver.Equipment.NetGun
+namespace Astrodiver.Modes.Capture
 {
     /// <summary>
     /// Draws the ropes between a launched net and its firing point, and keeps the

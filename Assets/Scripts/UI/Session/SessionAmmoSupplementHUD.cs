@@ -1,5 +1,5 @@
-using Astrodiver.Equipment.NetGun;
-using Astrodiver.Equipment.PlasmaGun;
+using Astrodiver.Modes.Capture;
+using Astrodiver.Modes.Mining;
 using Astrodiver.Player;
 using Astrodiver.Player.Actions;
 using System.Collections.Generic;
@@ -46,7 +46,7 @@ namespace Astrodiver.UI.Session
         }
 
         [System.Serializable]
-        private sealed class PlasmaAmmoBar
+        private sealed class MiningAmmoBar
         {
             [SerializeField] private GameObject _root;
             [SerializeField] private Slider _slider;
@@ -66,84 +66,84 @@ namespace Astrodiver.UI.Session
         }
 
         [SerializeField] private NetAmmoStack _netAmmoStack;
-        [SerializeField] private PlasmaAmmoBar _plasmaAmmoBar;
+        [SerializeField] private MiningAmmoBar _miningAmmoBar;
 
-        private PlayerAttackController _attackController;
-        private NetGunController _netGun;
-        private PlasmaGunController _plasmaGun;
+        private PlayerModeController _modeController;
+        private CaptureModeController _captureMode;
+        private MiningModeController _miningMode;
 
-        private void OnEnable() => Bind(ResolveAttackController());
+        private void OnEnable() => Bind(ResolveModeController());
 
-        private void Start() => Bind(ResolveAttackController());
+        private void Start() => Bind(ResolveModeController());
 
         private void OnDisable() => Unbind();
 
-        private PlayerAttackController ResolveAttackController()
+        private PlayerModeController ResolveModeController()
         {
             return PlayerContext.Instance != null
-                ? PlayerContext.Instance.GetComponent<PlayerAttackController>()
+                ? PlayerContext.Instance.GetComponent<PlayerModeController>()
                 : null;
         }
 
-        private void Bind(PlayerAttackController attackController)
+        private void Bind(PlayerModeController modeController)
         {
-            if (_attackController == attackController)
+            if (_modeController == modeController)
             {
                 Refresh();
                 return;
             }
 
             Unbind();
-            _attackController = attackController;
-            if (_attackController == null)
+            _modeController = modeController;
+            if (_modeController == null)
             {
                 _netAmmoStack?.SetVisible(false);
-                _plasmaAmmoBar?.SetVisible(false);
+                _miningAmmoBar?.SetVisible(false);
                 return;
             }
 
-            _netGun = _attackController.NetGun;
-            _plasmaGun = _attackController.PlasmaGun;
-            _attackController.EquipmentSelected += HandleEquipmentSelected;
-            if (_netGun != null) _netGun.AmmoChanged += HandleNetAmmoChanged;
-            if (_plasmaGun != null) _plasmaGun.AmmoChanged += HandlePlasmaAmmoChanged;
+            _captureMode = _modeController.CaptureMode;
+            _miningMode = _modeController.MiningMode;
+            _modeController.ModeChanged += HandleModeChanged;
+            if (_captureMode != null) _captureMode.AmmoChanged += HandleCaptureAmmoChanged;
+            if (_miningMode != null) _miningMode.AmmoChanged += HandleMiningAmmoChanged;
             Refresh();
         }
 
         private void Unbind()
         {
-            if (_attackController != null) _attackController.EquipmentSelected -= HandleEquipmentSelected;
-            if (_netGun != null) _netGun.AmmoChanged -= HandleNetAmmoChanged;
-            if (_plasmaGun != null) _plasmaGun.AmmoChanged -= HandlePlasmaAmmoChanged;
-            _attackController = null;
-            _netGun = null;
-            _plasmaGun = null;
+            if (_modeController != null) _modeController.ModeChanged -= HandleModeChanged;
+            if (_captureMode != null) _captureMode.AmmoChanged -= HandleCaptureAmmoChanged;
+            if (_miningMode != null) _miningMode.AmmoChanged -= HandleMiningAmmoChanged;
+            _modeController = null;
+            _captureMode = null;
+            _miningMode = null;
         }
 
         private void Refresh()
         {
-            if (_netGun != null) HandleNetAmmoChanged(_netGun.RemainingAmmo, _netGun.TotalAmmo);
-            if (_plasmaGun != null) HandlePlasmaAmmoChanged(_plasmaGun.RemainingAmmo, _plasmaGun.TotalAmmo);
-            if (_attackController != null) HandleEquipmentSelected(_attackController.CurrentEquipment);
+            if (_captureMode != null) HandleCaptureAmmoChanged(_captureMode.RemainingAmmo, _captureMode.TotalAmmo);
+            if (_miningMode != null) HandleMiningAmmoChanged(_miningMode.RemainingAmmo, _miningMode.TotalAmmo);
+            if (_modeController != null) HandleModeChanged(_modeController.CurrentMode);
         }
 
-        private void HandleEquipmentSelected(PlayerEquipmentType selectedEquipment)
+        private void HandleModeChanged(PlayerMode selectedMode)
         {
             _netAmmoStack?.SetVisible(
-                selectedEquipment == PlayerEquipmentType.NetGun &&
-                _netGun != null &&
-                _netGun.IsUnlocked);
-            _plasmaAmmoBar?.SetVisible(selectedEquipment == PlayerEquipmentType.PlasmaGun);
+                selectedMode == PlayerMode.Capture &&
+                _captureMode != null &&
+                _captureMode.IsUnlocked);
+            _miningAmmoBar?.SetVisible(selectedMode == PlayerMode.Mining);
         }
 
-        private void HandleNetAmmoChanged(int currentAmmo, int totalAmmo)
+        private void HandleCaptureAmmoChanged(int currentAmmo, int totalAmmo)
         {
             _netAmmoStack?.SetAmmo(currentAmmo, totalAmmo);
         }
 
-        private void HandlePlasmaAmmoChanged(int currentAmmo, int totalAmmo)
+        private void HandleMiningAmmoChanged(int currentAmmo, int totalAmmo)
         {
-            _plasmaAmmoBar?.SetAmmo(currentAmmo, totalAmmo);
+            _miningAmmoBar?.SetAmmo(currentAmmo, totalAmmo);
         }
     }
 }

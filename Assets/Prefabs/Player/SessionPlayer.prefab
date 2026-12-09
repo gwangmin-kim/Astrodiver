@@ -461,8 +461,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttackController
   _inputHandler: {fileID: 2112401720433368642}
-  _netGun: {fileID: 8295745246205966877}
-  _plasmaGun: {fileID: 3063079070287198026}
+  _captureMode: {fileID: 8295745246205966877}
+  _miningMode: {fileID: 3063079070287198026}
+  _aimController: {fileID: 0}
 --- !u!114 &2038724707605539685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -583,7 +584,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 939097166088895576, guid: bb3d2537dc357a6478c62534c1c2be8d, type: 3}
       propertyPath: m_Name
-      value: PlasmaGun
+      value: MiningMode
       objectReference: {fileID: 0}
     - target: {fileID: 939097166088895576, guid: bb3d2537dc357a6478c62534c1c2be8d, type: 3}
       propertyPath: m_IsActive
@@ -802,7 +803,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7331968332663823556, guid: 30a5cc388e8cef64fa3028aae4b218f8, type: 3}
       propertyPath: m_Name
-      value: NetGun
+      value: CaptureMode
       objectReference: {fileID: 0}
     - target: {fileID: 7331968332663823556, guid: 30a5cc388e8cef64fa3028aae4b218f8, type: 3}
       propertyPath: m_IsActive

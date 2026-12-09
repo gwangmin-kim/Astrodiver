@@ -2,13 +2,13 @@ using Astrodiver.Stages.Map;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Astrodiver.Equipment.PlasmaGun
+namespace Astrodiver.Modes.Mining
 {
     /// <summary>
     /// Tile-only targeting.
     /// Chain selection intentionally ignores occlusion.
     /// </summary>
-    public sealed class PlasmaMiningTargeting
+    public sealed class MiningTargeting
     {
         private const float ContactTolerance = 0.002f;
         private readonly List<RaycastHit2D> _castHits = new();

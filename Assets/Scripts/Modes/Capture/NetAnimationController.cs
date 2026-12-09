@@ -1,7 +1,7 @@
 using UnityEngine;
 using PrimeTween;
 
-namespace Astrodiver.Equipment.NetGun
+namespace Astrodiver.Modes.Capture
 {
     public class NetAnimationController : MonoBehaviour
     {

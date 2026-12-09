@@ -46,8 +46,8 @@ MonoBehaviour:
       radiusRatio: 1
       pullSpeedRange: {x: 1, y: 10}
       collectRadius: 0.5
-  _equipment:
-    netGun:
+  _modes:
+    capture:
       isUnlocked: 1
       ammoCapacity: 5
       netData:
@@ -65,7 +65,7 @@ MonoBehaviour:
       chargeTimeRatio: 1
       baseCollectSpeed: 5
       collectSpeedRatio: 1
-    plasmaGun:
+    mining:
       ammoCapacity: 20
       baseChargeTime: 2
       chargeSpeedMultiplier: 1

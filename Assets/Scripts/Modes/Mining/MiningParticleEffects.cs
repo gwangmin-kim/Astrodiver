@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Astrodiver.Equipment.PlasmaGun
+namespace Astrodiver.Modes.Mining
 {
     /// <summary>
-    /// Owns the pooled muzzle and impact particle effects for one gun.
+    /// Owns the pooled muzzle and impact particle effects for the mining mode.
     /// </summary>
-    public sealed class PlasmaGunParticleEffects : MonoBehaviour
+    public sealed class MiningParticleEffects : MonoBehaviour
     {
         [SerializeField] private ParticleSystem _muzzleParticles;
         [SerializeField] private ParticleSystem _impactParticleTemplate;
@@ -14,9 +14,9 @@ namespace Astrodiver.Equipment.PlasmaGun
         [SerializeField, Min(0f)] private float _hitBurstSpeed = 2f;
 
         private readonly List<ParticleSystem> _impactParticles = new();
-        private PlasmaGunVisualPalette _palette;
+        private MiningLaserPalette _palette;
 
-        public void Initialize(PlasmaGunVisualPalette palette, int maximumTargetCount)
+        public void Initialize(MiningLaserPalette palette, int maximumTargetCount)
         {
             _palette = palette;
             ApplyPalette(_muzzleParticles);

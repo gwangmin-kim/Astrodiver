@@ -1,13 +1,13 @@
 using UnityEngine;
 
-namespace Astrodiver.Equipment.PlasmaGun
+namespace Astrodiver.Modes.Mining
 {
     /// <summary>
-    /// Renders the plasma gun's beam independently from hit detection and damage.
+    /// Renders the mining laser beam independently from hit detection and damage.
     /// The preconfigured child SpriteRenderer uses a sliced capsule sprite, so its
     /// round end caps keep their size while only the centre section changes length.
     /// </summary>
-    public sealed class PlasmaGunLaserVisual : MonoBehaviour
+    public sealed class MiningLaserVisual : MonoBehaviour
     {
         private const float ParticleShapePadding = 0.5f;
         private static readonly int _innerColorId = Shader.PropertyToID("_InnerColor");
@@ -28,7 +28,7 @@ namespace Astrodiver.Equipment.PlasmaGun
         private Vector3 _defaultLocalScale;
         private Material _laserMaterial;
         private ParticleSystem _laserParticles;
-        private PlasmaGunVisualPalette _palette;
+        private MiningLaserPalette _palette;
 
         private void Awake()
         {
@@ -49,7 +49,7 @@ namespace Astrodiver.Equipment.PlasmaGun
         {
             if (_laserRenderer == null || _laserRenderer.sprite == null)
             {
-                Debug.LogWarning("Plasma laser visual needs a preconfigured SpriteRenderer.", this);
+                Debug.LogWarning("Mining laser visual needs a preconfigured SpriteRenderer.", this);
                 return;
             }
 
@@ -72,7 +72,7 @@ namespace Astrodiver.Equipment.PlasmaGun
             Hide();
         }
 
-        public void ApplyPalette(PlasmaGunVisualPalette palette)
+        public void ApplyPalette(MiningLaserPalette palette)
         {
             _palette = palette;
             if (_laserMaterial == null || _palette == null) return;

@@ -1,4 +1,4 @@
-using Astrodiver.Equipment.NetGun;
+using Astrodiver.Modes.Capture;
 using UnityEngine;
 
 namespace Astrodiver.Creatures

@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 6926600743232345120}
   - component: {fileID: 227254824202129368}
   m_Layer: 0
-  m_Name: NetGun
+  m_Name: CaptureMode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -238,7 +238,7 @@ MonoBehaviour:
   _collectRadiusThreshold: 1
   _shootEase: 6
   _dampingTime: 0.5
-  _netGunState: 0
+  _state: 0
 --- !u!1 &8973760789994449414
 GameObject:
   m_ObjectHideFlags: 0

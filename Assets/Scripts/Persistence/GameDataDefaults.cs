@@ -10,7 +10,7 @@ namespace Astrodiver.Persistence
     {
         [SerializeField] private GameSaveData _data = new();
         [SerializeField] private PlayerStatsRuntimeData _playerStats = new();
-        [SerializeField] private EquipmentRuntimeData _equipment = new();
+        [SerializeField] private ModeRuntimeData _modes = new();
         [SerializeField] private InventoryRuntimeData _inventory = new();
         [SerializeField] private FacilityRuntimeData _facilities = new();
 
@@ -29,7 +29,7 @@ namespace Astrodiver.Persistence
         {
             return new GameRuntimeData(
                 CreatePlayerStats(),
-                CreateEquipment(),
+                CreateModes(),
                 CreateInventory(),
                 CreateFacilities());
         }
@@ -40,10 +40,10 @@ namespace Astrodiver.Persistence
             return Clone(_playerStats) ?? new PlayerStatsRuntimeData();
         }
 
-        public EquipmentRuntimeData CreateEquipment()
+        public ModeRuntimeData CreateModes()
         {
-            _equipment ??= new EquipmentRuntimeData();
-            return Clone(_equipment) ?? new EquipmentRuntimeData();
+            _modes ??= new ModeRuntimeData();
+            return Clone(_modes) ?? new ModeRuntimeData();
         }
 
         public InventoryRuntimeData CreateInventory()
@@ -62,7 +62,7 @@ namespace Astrodiver.Persistence
         {
             _data ??= new GameSaveData();
             _playerStats ??= new PlayerStatsRuntimeData();
-            _equipment ??= new EquipmentRuntimeData();
+            _modes ??= new ModeRuntimeData();
             _inventory ??= new InventoryRuntimeData();
             _facilities ??= new FacilityRuntimeData();
             _data.RepairAfterLoad();

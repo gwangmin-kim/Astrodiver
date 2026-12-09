@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Astrodiver.Equipment.PlasmaGun
+namespace Astrodiver.Modes.Mining
 {
     [DisallowMultipleComponent]
-    public sealed class PlasmaGunChargeUI : MonoBehaviour
+    public sealed class MiningChargeUI : MonoBehaviour
     {
         [SerializeField] private Image _fillImage;
 

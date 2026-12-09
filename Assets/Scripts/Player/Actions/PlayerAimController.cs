@@ -1,4 +1,4 @@
-using Astrodiver.Equipment;
+using Astrodiver.Modes;
 using Astrodiver.Player;
 using UnityEngine;
 

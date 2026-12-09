@@ -3,30 +3,30 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Astrodiver.Equipment.PlasmaGun
+namespace Astrodiver.Modes.Mining
 {
-    public class PlasmaGunController : MonoBehaviour
+    public class MiningModeController : MonoBehaviour
     {
-        private PlasmaGunData _data;
+        private MiningModeData _data;
 
         [Header("Detect Settings")]
         [Tooltip("플라즈마 광선 시작점")]
         [SerializeField] private Transform _shootOrigin;
-        [SerializeField] private PlasmaGunLaserVisual _laserVisual;
-        [SerializeField] private PlasmaGunChargeParticles _chargeParticles;
-        [SerializeField] private PlasmaGunVisualPalette _visualPalette;
-        [SerializeField] private PlasmaGunParticleEffects _particleEffects;
+        [SerializeField] private MiningLaserVisual _laserVisual;
+        [SerializeField] private MiningChargeParticles _chargeParticles;
+        [SerializeField] private MiningLaserPalette _visualPalette;
+        [SerializeField] private MiningParticleEffects _particleEffects;
         [SerializeField] private LayerMask _targetLayer;
         [Tooltip("첫 목표 탐색 시 수행하는 CircleCast의 반지름")]
         [SerializeField, Min(0.01f)] private float _initialCastRadius = 0.05f;
 
         [Header("Charge UI")]
-        [SerializeField] private PlasmaGunChargeUI _chargeUI;
+        [SerializeField] private MiningChargeUI _chargeUI;
 
-        private readonly PlasmaMiningTargeting _targeting = new();
+        private readonly MiningTargeting _targeting = new();
         private IAimSource _aimSource;
         private readonly List<MiningHit> _currentTargetList = new();
-        private readonly List<PlasmaGunLaserVisual> _chainLaserVisuals = new();
+        private readonly List<MiningLaserVisual> _chainLaserVisuals = new();
 
         private float _attackTickTimer;
         private float _chargeTimer;
@@ -58,7 +58,7 @@ namespace Astrodiver.Equipment.PlasmaGun
 
         private void Start()
         {
-            _data = GameDataManager.Instance.GetPlasmaGun();
+            _data = GameDataManager.Instance.GetMiningMode();
             _remainingAmmo = TotalAmmo;
 
             CreateChainLaserVisuals();
@@ -236,14 +236,14 @@ namespace Astrodiver.Equipment.PlasmaGun
         {
             if (_laserVisual == null)
             {
-                Debug.LogWarning("Plasma gun needs its preconfigured direct-fire laser visual.", this);
+                Debug.LogWarning("Mining mode needs its preconfigured direct-fire laser visual.", this);
                 return;
             }
 
             int chainCount = Mathf.Max(0, _data.chainCount);
             for (int i = 0; i < chainCount; i++)
             {
-                PlasmaGunLaserVisual chainLaser = Instantiate(_laserVisual, transform);
+                MiningLaserVisual chainLaser = Instantiate(_laserVisual, transform);
                 chainLaser.name = $"Chain Laser {i + 1}";
                 if (_visualPalette != null) _visualPalette.ApplyTo(chainLaser);
                 chainLaser.Hide();
@@ -269,7 +269,7 @@ namespace Astrodiver.Equipment.PlasmaGun
     }
 
     [Serializable]
-    public struct PlasmaGunData
+    public struct MiningModeData
     {
         [Header("Ammo Settings")]
         [Tooltip("Maximum number of attack ticks available during one exploration session.")]

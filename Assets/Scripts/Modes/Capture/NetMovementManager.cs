@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Astrodiver.Equipment.NetGun
+namespace Astrodiver.Modes.Capture
 {
     public sealed class NetMovementManager
     {

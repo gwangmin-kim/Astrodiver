@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Astrodiver.Equipment
+namespace Astrodiver.Modes
 {
     /// <summary>
     /// 장비가 조준 판정에 사용하는 기준선.

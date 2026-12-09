@@ -1,7 +1,7 @@
 using Astrodiver.Stages.Map;
 using UnityEngine;
 
-namespace Astrodiver.Equipment.PlasmaGun
+namespace Astrodiver.Modes.Mining
 {
     /// <summary>A cell identity and a snapshot of its beam/impact position.</summary>
     public readonly struct MiningHit

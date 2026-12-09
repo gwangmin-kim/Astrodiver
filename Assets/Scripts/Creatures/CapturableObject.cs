@@ -1,5 +1,5 @@
 using Astrodiver.Definitions;
-using Astrodiver.Equipment.NetGun;
+using Astrodiver.Modes.Capture;
 using System.Collections.Generic;
 using UnityEngine;
 

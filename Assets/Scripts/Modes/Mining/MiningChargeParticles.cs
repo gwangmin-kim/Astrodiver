@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace Astrodiver.Equipment.PlasmaGun
+namespace Astrodiver.Modes.Mining
 {
     /// <summary>
-    /// Pulls particles emitted around the plasma muzzle into its centre while the
-    /// gun charges. All particle motion is in local space, so it follows the gun.
+    /// Pulls particles emitted around the mining muzzle into its centre while the
+    /// tool charges. All particle motion is in local space, so it follows the hand.
     /// </summary>
-    public sealed class PlasmaGunChargeParticles : MonoBehaviour
+    public sealed class MiningChargeParticles : MonoBehaviour
     {
         [Header("Required References")]
         [SerializeField] private ParticleSystem _particleSystem;
@@ -32,7 +32,7 @@ namespace Astrodiver.Equipment.PlasmaGun
         {
             if (_particleSystem == null)
             {
-                Debug.LogWarning("Plasma charge particles need a preconfigured ParticleSystem.", this);
+                Debug.LogWarning("Mining charge particles need a preconfigured ParticleSystem.", this);
                 enabled = false;
                 return;
             }
@@ -100,7 +100,7 @@ namespace Astrodiver.Equipment.PlasmaGun
             }
         }
 
-        public void ApplyPalette(PlasmaGunVisualPalette palette)
+        public void ApplyPalette(MiningLaserPalette palette)
         {
             if (palette != null) palette.ApplyTo(_particleSystem);
         }

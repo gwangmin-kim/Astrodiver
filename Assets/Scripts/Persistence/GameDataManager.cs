@@ -1,6 +1,6 @@
 using Astrodiver.Definitions;
-using Astrodiver.Equipment.NetGun;
-using Astrodiver.Equipment.PlasmaGun;
+using Astrodiver.Modes.Capture;
+using Astrodiver.Modes.Mining;
 using Astrodiver.Persistence.GameData;
 using Astrodiver.Player.Actions;
 using Astrodiver.ResourceFragments;
@@ -259,14 +259,14 @@ namespace Astrodiver.Persistence
             return RequireRuntimeData().PlayerStats.magnet;
         }
 
-        public NetGunData GetNetGun()
+        public CaptureModeData GetCaptureMode()
         {
-            return RequireRuntimeData().Equipment.netGun;
+            return RequireRuntimeData().Modes.capture;
         }
 
-        public PlasmaGunData GetPlasmaGun()
+        public MiningModeData GetMiningMode()
         {
-            return RequireRuntimeData().Equipment.plasmaGun;
+            return RequireRuntimeData().Modes.mining;
         }
 
         public int GetUpgradeLevel(string upgradeId)

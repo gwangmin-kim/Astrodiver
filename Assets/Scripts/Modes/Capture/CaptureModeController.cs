@@ -7,16 +7,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using PrimeTween;
 
-namespace Astrodiver.Equipment.NetGun
+namespace Astrodiver.Modes.Capture
 {
-    public class NetGunController : MonoBehaviour
+    public class CaptureModeController : MonoBehaviour
     {
         [Header("Required Components")]
         [SerializeField] private PlayerInventoryController _playerInventory;
 
-        private NetGunData _data;
+        private CaptureModeData _data;
 
-        [Header("Net Gun Settings")]
+        [Header("Capture Mode Settings")]
         [SerializeField] private NetCaptureController _netPrefab;
 
         [Header("Capture Settings")]
@@ -37,14 +37,14 @@ namespace Astrodiver.Equipment.NetGun
         private int _remainingAmmo;
         private Vector3 _shootDistanceIndicatorBaseScale;
 
-        private enum NetGunState
+        private enum CaptureModeState
         {
             Idle,
             Charging,
             Retracting
         }
 
-        [SerializeField] private NetGunState _netGunState = NetGunState.Idle;
+        [SerializeField] private CaptureModeState _state = CaptureModeState.Idle;
 
         public bool IsUnlocked
         {
@@ -52,12 +52,12 @@ namespace Astrodiver.Equipment.NetGun
             {
                 GameDataManager manager = GameDataManager.Instance;
                 return manager?.RuntimeData != null
-                    ? manager.RuntimeData.Equipment.netGun.isUnlocked
+                    ? manager.RuntimeData.Modes.capture.isUnlocked
                     : _data.isUnlocked;
             }
         }
 
-        public bool IsSwitchable => _netGunState == NetGunState.Idle;
+        public bool IsSwitchable => _state == CaptureModeState.Idle;
         public int RemainingAmmo => _remainingAmmo;
         public int TotalAmmo => Mathf.Max(0, _data.ammoCapacity);
         public bool HasAmmo => _remainingAmmo > 0;
@@ -65,7 +65,7 @@ namespace Astrodiver.Equipment.NetGun
 
         private void Start()
         {
-            _data = GameDataManager.Instance.GetNetGun();
+            _data = GameDataManager.Instance.GetCaptureMode();
             CacheShootDistanceIndicatorScale();
             SetShootDistanceIndicatorVisible(false);
             BuildNetPool();
@@ -93,9 +93,9 @@ namespace Astrodiver.Equipment.NetGun
         {
             if (!IsUnlocked) return false;
 
-            switch (_netGunState)
+            switch (_state)
             {
-                case NetGunState.Idle:
+                case CaptureModeState.Idle:
                     return TryHandleIdleCapturePress();
 
                 default:
@@ -105,13 +105,13 @@ namespace Astrodiver.Equipment.NetGun
 
         public bool OnReleaseCapture()
         {
-            switch (_netGunState)
+            switch (_state)
             {
-                case NetGunState.Charging:
+                case CaptureModeState.Charging:
                     StartShooting();
                     return true;
 
-                case NetGunState.Retracting:
+                case CaptureModeState.Retracting:
                     CancelRetracting();
                     return true;
 
@@ -122,14 +122,14 @@ namespace Astrodiver.Equipment.NetGun
 
         private void Update()
         {
-            switch (_netGunState)
+            switch (_state)
             {
-                case NetGunState.Charging:
+                case CaptureModeState.Charging:
                     _chargingTime += Time.deltaTime;
                     UpdateShootDistanceIndicator();
                     break;
 
-                case NetGunState.Retracting:
+                case CaptureModeState.Retracting:
                     UpdateRetracting(Time.deltaTime);
                     break;
             }
@@ -194,7 +194,7 @@ namespace Astrodiver.Equipment.NetGun
 
         private void StartCharging(NetRuntime net)
         {
-            _netGunState = NetGunState.Charging;
+            _state = CaptureModeState.Charging;
             _chargingNet = net;
             _chargingTime = 0f;
             UpdateShootDistanceIndicator();
@@ -206,13 +206,13 @@ namespace Astrodiver.Equipment.NetGun
 
             if (_chargingNet == null)
             {
-                _netGunState = NetGunState.Idle;
+                _state = CaptureModeState.Idle;
                 return;
             }
 
             NetRuntime net = _chargingNet;
             _chargingNet = null;
-            _netGunState = NetGunState.Idle;
+            _state = CaptureModeState.Idle;
             _remainingAmmo = Mathf.Max(0, _remainingAmmo - 1);
             PublishAmmoChanged();
 
@@ -314,7 +314,7 @@ namespace Astrodiver.Equipment.NetGun
             net.shootTween.Stop();
             _movementManager.Reset(net.net);
             _retractingNet = net;
-            _netGunState = NetGunState.Retracting;
+            _state = CaptureModeState.Retracting;
             return true;
         }
 
@@ -322,7 +322,7 @@ namespace Astrodiver.Equipment.NetGun
         {
             if (_retractingNet == null)
             {
-                _netGunState = NetGunState.Idle;
+                _state = CaptureModeState.Idle;
                 return;
             }
 
@@ -375,7 +375,7 @@ namespace Astrodiver.Equipment.NetGun
             }
 
             _retractingNet = null;
-            _netGunState = NetGunState.Idle;
+            _state = CaptureModeState.Idle;
         }
 
         private void StartFoldedNetRecall(NetRuntime net)
@@ -383,7 +383,7 @@ namespace Astrodiver.Equipment.NetGun
             if (net == null)
             {
                 _retractingNet = null;
-                _netGunState = NetGunState.Idle;
+                _state = CaptureModeState.Idle;
                 return;
             }
 
@@ -416,7 +416,7 @@ namespace Astrodiver.Equipment.NetGun
             if (net == _retractingNet)
             {
                 _retractingNet = null;
-                _netGunState = NetGunState.Idle;
+                _state = CaptureModeState.Idle;
             }
         }
 
@@ -439,7 +439,7 @@ namespace Astrodiver.Equipment.NetGun
 
             _chargingNet = null;
             _retractingNet = null;
-            _netGunState = NetGunState.Idle;
+            _state = CaptureModeState.Idle;
             SetShootDistanceIndicatorVisible(false);
         }
 
@@ -579,15 +579,15 @@ namespace Astrodiver.Equipment.NetGun
             if (_shootOrigin == null) return;
 
             Gizmos.color = Color.orange;
-            switch (_netGunState)
+            switch (_state)
             {
-                case NetGunState.Charging:
+                case CaptureModeState.Charging:
                     float shootDistance = CalculateChargedShootDistance();
 
                     Gizmos.DrawWireSphere(_shootOrigin.position, shootDistance);
                     break;
 
-                case NetGunState.Retracting:
+                case CaptureModeState.Retracting:
                     Gizmos.DrawWireSphere(_shootOrigin.position, _collectRadiusThreshold);
                     break;
             }
@@ -600,7 +600,7 @@ namespace Astrodiver.Equipment.NetGun
     }
 
     [System.Serializable]
-    public struct NetGunData
+    public struct CaptureModeData
     {
         [Header("Unlock Settings")]
         public bool isUnlocked;

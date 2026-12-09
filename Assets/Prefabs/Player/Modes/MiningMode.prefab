@@ -163,7 +163,7 @@ GameObject:
   - component: {fileID: 8880629452764631487}
   - component: {fileID: 7966541657403871819}
   m_Layer: 0
-  m_Name: PlasmaGun
+  m_Name: MiningMode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14995,7 +14995,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4398968519512137614, guid: a45f85f3e220cd34d8c7748a0dcc05f8, type: 3}
       propertyPath: m_Name
-      value: PlasmaLaser
+      value: MiningLaser
       objectReference: {fileID: 0}
     - target: {fileID: 4398968519512137614, guid: a45f85f3e220cd34d8c7748a0dcc05f8, type: 3}
       propertyPath: m_IsActive

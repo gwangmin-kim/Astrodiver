@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 740475887582924838}
   - component: {fileID: 3736447461282787406}
   m_Layer: 0
-  m_Name: PlasmaLaser
+  m_Name: MiningLaser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1487310541
-  m_SortingLayer: 1
+  m_SortingLayer: 3
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: b491816ac353690458d5fe6ad5e8c8da, type: 3}
@@ -4864,7 +4864,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1487310541
-  m_SortingLayer: 1
+  m_SortingLayer: 3
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -4912,8 +4912,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaGunLaserVisual
   _laserRenderer: {fileID: 6862370614373036751}
   _beamWidth: 0.32
-  _innerColor: {r: 1, g: 1, b: 1, a: 1}
-  _middleColor: {r: 1, g: 0.6933962, b: 0.97642165, a: 1}
-  _outlineColor: {r: 1, g: 0, b: 0.65657973, a: 1}
-  _glowIntensity: 2
   _particlesPerUnitLength: 12
+  _particleRotationSpeedRange: {x: -180, y: 180}
