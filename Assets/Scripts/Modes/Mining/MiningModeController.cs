@@ -64,7 +64,7 @@ namespace Astrodiver.Modes.Mining
         }
 
         /// <summary>
-        /// 탐색 기준(손 궤도 중심 + 손 방향)을 지정한다. 지정되지 않으면 총구 기준으로 동작한다.
+        /// 탐색 기준(손 궤도 중심 + 손 방향)을 지정한다. 지정되지 않으면 발사 지점(손끝) 기준으로 동작한다.
         /// </summary>
         public void SetAimSource(IAimSource aimSource) => _aimSource = aimSource;
 

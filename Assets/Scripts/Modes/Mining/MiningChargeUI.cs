@@ -32,7 +32,7 @@ namespace Astrodiver.Modes.Mining
 
         private void LateUpdate()
         {
-            // 위치는 총구의 자식 Transform으로 따라가되, 게이지 자체는 월드 회전 0을 유지한다.
+            // 위치는 발사 지점(손끝)의 자식 Transform으로 따라가되, 게이지 자체는 월드 회전 0을 유지한다.
             transform.rotation = Quaternion.identity;
             CancelInheritedMirror();
         }

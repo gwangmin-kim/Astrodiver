@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 391729f8c387f5b45a6b6df2132f8079
+guid: 199f159e91c5fe948a15c9551207de76
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5937769976237324917
-    second: plasmagun_0
+      213: 3244061917004441565
+    second: upgrade_icon_mining_chaincount_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,9 +49,9 @@ TextureImporter:
   spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 0
-  alignment: 9
-  spritePivot: {x: 0.15470086, y: 0.33333346}
-  spritePixelsToUnits: 24
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: plasmagun_0
+      name: upgrade_icon_mining_chaincount_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 26
-        height: 12
+        x: 1
+        y: 2
+        width: 14
+        height: 13
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b8505609aadc89da0800000000000000
-      internalID: -5937769976237324917
+      spriteID: dd72c603029350d20800000000000000
+      internalID: 3244061917004441565
       vertices: []
       indices: 
       edges: []
@@ -126,7 +126,7 @@ TextureImporter:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    internalID: 0
     vertices: []
     indices: 
     edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      plasmagun_0: -5937769976237324917
+      upgrade_icon_mining_chaincount_0: 3244061917004441565
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
