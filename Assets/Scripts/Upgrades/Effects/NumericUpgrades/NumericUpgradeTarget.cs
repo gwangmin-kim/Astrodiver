@@ -12,5 +12,8 @@ namespace Astrodiver.Upgrades.Effects.NumericUpgrades
 
         // Magnet: 1200-1299
         MagnetRadiusRatio = 1200,
+
+        // Mining mode: 1300-1399
+        MiningAttackRangeRatio = 1300,
     }
 }

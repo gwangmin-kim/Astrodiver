@@ -39,6 +39,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a3ac49a0d80ffa942b39ca480c67d63d, type: 2}
   - {fileID: 11400000, guid: 9103f6d5f4f1abc40a5c2d857505314e, type: 2}
   - {fileID: 11400000, guid: 994857e670a6a2d4393cb6f559212ff1, type: 2}
+  - {fileID: 11400000, guid: 017b5eb541e634e6cbf351d18b1d6534, type: 2}
+  - {fileID: 11400000, guid: 8a48c05629bc746899f6fb7f61961a97, type: 2}
+  - {fileID: 11400000, guid: 15369be6364e441ccbacd3663de68466, type: 2}
   _tutorialGuides:
   - {fileID: 11400000, guid: 4e097c9aa71d4482ac00c2e3ea000007, type: 2}
   - {fileID: 11400000, guid: 6fd3bf5dae80494e8d7f0772f31fd801, type: 2}

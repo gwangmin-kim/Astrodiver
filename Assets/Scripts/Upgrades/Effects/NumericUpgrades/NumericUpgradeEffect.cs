@@ -1,3 +1,4 @@
+using Astrodiver.Modes.Mining;
 using Astrodiver.Persistence.GameData;
 using Astrodiver.Player.Actions;
 using Astrodiver.ResourceFragments;
@@ -145,6 +146,13 @@ namespace Astrodiver.Upgrades.Effects.NumericUpgrades
                         player.magnet = value;
                         break;
                     }
+                case NumericUpgradeTarget.MiningAttackRangeRatio:
+                    {
+                        MiningModeData value = data.Modes.mining;
+                        value.attackRangeRatio = ApplyFloat(value.attackRangeRatio, 0f);
+                        data.Modes.mining = value;
+                        break;
+                    }
                 default:
                     error = $"Unsupported numeric upgrade target '{_target}'.";
                     return false;
@@ -174,6 +182,9 @@ namespace Astrodiver.Upgrades.Effects.NumericUpgrades
                     return true;
                 case NumericUpgradeTarget.MagnetRadiusRatio:
                     value = data.PlayerStats.magnet.radiusRatio;
+                    return true;
+                case NumericUpgradeTarget.MiningAttackRangeRatio:
+                    value = data.Modes.mining.attackRangeRatio;
                     return true;
                 default:
                     value = 0f;

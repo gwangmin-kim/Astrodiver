@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3de66ce8d56b7747b6ac728bd78f710, type: 3}
+  m_Name: upgrade_046_mining_range_2
+  m_EditorClassIdentifier: Assembly-CSharp::Astrodiver.Upgrades.UpgradeNodeDefinition
+  _id: upgrade.mining_range_2
+  _key: mining_range_2
+  _sortOrder: 46
+  _displayName: "\uB808\uC774\uC800 \uC0AC\uAC70\uB9AC II"
+  _description: "\uCC44\uAD74 \uB808\uC774\uC800\uC758 \uC0AC\uAC70\uB9AC\uAC00 \uB354
+    \uC99D\uAC00\uD569\uB2C8\uB2E4."
+  _icon: {fileID: 21300000, guid: 99b0bb51cfa20ad4fa0347a166e4b9da, type: 3}
+  _parent: {fileID: 11400000, guid: 8a48c05629bc746899f6fb7f61961a97, type: 2}
+  _maxLevel: 1
+  _baseCosts:
+  - _resource: {fileID: 11400000, guid: 1059946eedbea974699f29d697f124de, type: 2}
+    _amount: 150
+  _costIncreases: []
+  _effects:
+  - rid: 5548765905951129801
+  references:
+    version: 2
+    RefIds:
+    - rid: 5548765905951129801
+      type: {class: NumericUpgradeEffect, ns: Astrodiver.Upgrades.Effects.NumericUpgrades, asm: Assembly-CSharp}
+      data:
+        _target: 1300
+        _operation: 0
+        _value: 1

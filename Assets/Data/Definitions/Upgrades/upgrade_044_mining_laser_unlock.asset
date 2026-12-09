@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3de66ce8d56b7747b6ac728bd78f710, type: 3}
+  m_Name: upgrade_044_mining_laser_unlock
+  m_EditorClassIdentifier: Assembly-CSharp::Astrodiver.Upgrades.UpgradeNodeDefinition
+  _id: upgrade.mining_laser_unlock
+  _key: mining_laser_unlock
+  _sortOrder: 44
+  _displayName: "\uCC44\uAD74 \uB808\uC774\uC800"
+  _description: "\uC190 \uB05D\uC5D0\uC11C \uB808\uC774\uC800\uB97C \uBC1C\uC0AC\uD574
+    \uBA40\uB9AC \uB5A8\uC5B4\uC9C4 \uAD11\uC11D\uB3C4 \uCC44\uAD74\uD560 \uC218
+    \uC788\uC2B5\uB2C8\uB2E4."
+  _icon: {fileID: 21300000, guid: be5f2b626bc62914baee056db739eab9, type: 3}
+  _parent: {fileID: 11400000, guid: 113959368ffda2f48bc3ded1f6a8c16e, type: 2}
+  _maxLevel: 1
+  _baseCosts:
+  - _resource: {fileID: 11400000, guid: 1059946eedbea974699f29d697f124de, type: 2}
+    _amount: 60
+  _costIncreases: []
+  _effects:
+  - rid: 5548765905951129798
+  - rid: 5548765905951129799
+  references:
+    version: 2
+    RefIds:
+    - rid: 5548765905951129798
+      type: {class: UnlockUpgradeEffect, ns: Astrodiver.Upgrades.Effects.UnlockUpgrades, asm: Assembly-CSharp}
+      data:
+        _target: 1000
+    - rid: 5548765905951129799
+      type: {class: NumericUpgradeEffect, ns: Astrodiver.Upgrades.Effects.NumericUpgrades, asm: Assembly-CSharp}
+      data:
+        _target: 1300
+        _operation: 0
+        _value: 1
