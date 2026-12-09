@@ -11,7 +11,7 @@ namespace Astrodiver.Modes.Mining
         private MiningModeData _data;
 
         [Header("Detect Settings")]
-        [Tooltip("플라즈마 광선 시작점")]
+        [Tooltip("레이저·이펙트가 나가는 지점. 손(Hand) 기준 로컬 위치로 오프셋을 정한다.")]
         [SerializeField] private Transform _shootOrigin;
         [SerializeField] private MiningLaserBeam _laserBeam;
         [SerializeField] private MiningChargeParticles _chargeParticles;
@@ -64,12 +64,17 @@ namespace Astrodiver.Modes.Mining
         }
 
         /// <summary>
-        /// 탐색 기준(몸 중심 + 손 방향)을 지정한다. 지정되지 않으면 총구 기준으로 동작한다.
+        /// 탐색 기준(손 궤도 중심 + 손 방향)을 지정한다. 지정되지 않으면 총구 기준으로 동작한다.
         /// </summary>
         public void SetAimSource(IAimSource aimSource) => _aimSource = aimSource;
 
         private Vector2 AimOrigin => _aimSource != null ? _aimSource.AimOrigin : (Vector2)_shootOrigin.position;
         private Vector2 AimDirection => _aimSource != null ? _aimSource.AimDirection : (Vector2)_shootOrigin.up;
+
+        /// <summary>
+        /// 궤도 중심에서 탐색하는 거리. 사거리는 손에서부터 체감되도록 중심~손 거리를 더한다.
+        /// </summary>
+        private float CastRange => (_aimSource != null ? _aimSource.HandReach : 0f) + _data.AttackRange;
 
         private void Start()
         {
@@ -193,11 +198,11 @@ namespace Astrodiver.Modes.Mining
         private void SetTarget()
         {
             _currentTargetList.Clear();
-            // 총구는 장비 크기에 따라 벽 너머로 들어갈 수 있으므로, 몸 중심에서
+            // 손끝은 벽 너머로 들어갈 수 있으므로, 손 궤도 중심에서
             // 손이 뻗은 방향으로 탐색해 가장 가까운 타일을 놓치지 않도록 한다.
             if (_shootOrigin == null || !_targeting.TryFindFirstTarget(
                     AimOrigin, AimDirection, _initialCastRadius,
-                    _data.AttackRange, _targetLayer, out MiningHit first)) return;
+                    CastRange, _targetLayer, out MiningHit first)) return;
 
             _currentTargetList.Add(first);
             for (int i = 0; i < _data.chainCount; i++)
@@ -230,12 +235,12 @@ namespace Astrodiver.Modes.Mining
 
             if (_laserBeam == null || _shootOrigin == null) return;
 
-            // 판정은 몸 중심 기준이지만, 빔은 항상 손끝에서 시작해 타점과 연쇄 대상을 차례로 잇는다.
+            // 판정은 손 궤도 중심 기준이지만, 빔은 항상 손끝에서 시작해 타점과 연쇄 대상을 차례로 잇는다.
             _beamPoints.Clear();
             _beamPoints.Add(_shootOrigin.position);
             if (_currentTargetList.Count == 0)
             {
-                _beamPoints.Add(AimOrigin + AimDirection * _data.AttackRange);
+                _beamPoints.Add(AimOrigin + AimDirection * CastRange);
             }
             else
             {
@@ -283,7 +288,7 @@ namespace Astrodiver.Modes.Mining
         [Range(0.1f, 1f)] public float tickInterval;
         [Tooltip("Attack tick timer speed multiplier (1 = base speed)")]
         [Min(0f)] public float tickSpeedMultiplier;
-        [Tooltip("최초 목표 탐지 거리 (몸 중심에서부터의 CircleCast 거리)")]
+        [Tooltip("최초 목표 탐지 거리 (손에서부터의 거리. 실제 CircleCast는 궤도 중심에서 손까지 거리를 더해 수행)")]
         [Min(0.1f)] public float baseAttackRange;
         [Min(0f)] public float attackRangeRatio;
 
