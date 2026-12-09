@@ -15,5 +15,6 @@ namespace Astrodiver.Upgrades.Effects.NumericUpgrades
 
         // Mining mode: 1300-1399
         MiningAttackRangeRatio = 1300,
+        MiningChainCount = 1301,
     }
 }

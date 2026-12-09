@@ -54,8 +54,10 @@ namespace Astrodiver.Upgrades.Effects.NumericUpgrades
                 return false;
             }
 
+            bool isInteger = _target == NumericUpgradeTarget.MiningChainCount;
             float nextValue = ApplyFloat(currentValue, 0f);
-            preview = UpgradeEffectPreview.Numeric(currentValue, nextValue, false);
+            if (isInteger) nextValue = Mathf.Round(nextValue);
+            preview = UpgradeEffectPreview.Numeric(currentValue, nextValue, isInteger);
             return true;
         }
 
@@ -153,6 +155,13 @@ namespace Astrodiver.Upgrades.Effects.NumericUpgrades
                         data.Modes.mining = value;
                         break;
                     }
+                case NumericUpgradeTarget.MiningChainCount:
+                    {
+                        MiningModeData value = data.Modes.mining;
+                        value.chainCount = Mathf.RoundToInt(ApplyFloat(value.chainCount, 0f));
+                        data.Modes.mining = value;
+                        break;
+                    }
                 default:
                     error = $"Unsupported numeric upgrade target '{_target}'.";
                     return false;
@@ -185,6 +194,9 @@ namespace Astrodiver.Upgrades.Effects.NumericUpgrades
                     return true;
                 case NumericUpgradeTarget.MiningAttackRangeRatio:
                     value = data.Modes.mining.attackRangeRatio;
+                    return true;
+                case NumericUpgradeTarget.MiningChainCount:
+                    value = data.Modes.mining.chainCount;
                     return true;
                 default:
                     value = 0f;
